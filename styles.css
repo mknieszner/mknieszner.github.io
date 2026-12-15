@@ -121,6 +121,20 @@ h1 .accent { color: var(--accent); }
 .tuning-track i { position: absolute; left: 0; top: -7px; width: 7px; height: 15px; background: currentColor; box-shadow: 0 0 13px #c3a0ff40; transform: translateX(30px); animation: parameter-tune-a 7s ease-in-out infinite alternate; }
 .tuning-track:nth-child(2) i { transform: translateX(110px); animation-name: parameter-tune-b; }
 .tuning-track:nth-child(3) i { transform: translateX(66px); animation-name: parameter-tune-c; }
+.echo { --project-ground: #101e37; --project-accent: #8bc7ff; border-color: #30496c; }
+.echo .project-meta, .echo .project-copy p { color: #c1d5ed; }
+.echo .project-arrow { border-color: #708aaa; }
+.echo-art { inset: 0; overflow: hidden; }
+.echo-art svg { position: absolute; width: 100%; height: 82%; top: 3%; }
+.echo-ring { transform-origin: 420px 105px; opacity: .48; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion='on']:not([data-suspended='true']) .echo-ring { animation: echo-ring 3s ease-out infinite; }
+}
+@keyframes echo-ring { from { transform: scale(.82); opacity: .75; } to { transform: scale(1.7); opacity: 0; } }
+@media (max-width: 1000px) {
+  .echo-art svg { top: -4%; width: 110%; right: -5%; }
+}
+
 .prisma { --project-ground: #102629; --project-accent: #87f2e3; border-color: #31555a; }
 .prisma:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .prisma .project-meta { color: #b2d8d5; }
