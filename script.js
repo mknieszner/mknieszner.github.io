@@ -17,7 +17,6 @@ function initializeSignal() {
   let time = 0;
   let width = 0;
   let height = 0;
-  let palette = {};
   let pointer = { x: 0, y: 0 };
   let camera = { x: 0, y: 0 };
 
@@ -26,11 +25,6 @@ function initializeSignal() {
   preferredMotion = readStorage('signal-motion') !== 'off';
 
   function canAnimate() { return preferredMotion && !motionQuery.matches && visible && !document.hidden; }
-
-  function readPalette() {
-    const style = getComputedStyle(root);
-    palette = { ink: style.getPropertyValue('--ink').trim(), accent: style.getPropertyValue('--accent').trim(), muted: style.getPropertyValue('--muted').trim() };
-  }
 
   function applyMotion() {
     const enabled = preferredMotion && !motionQuery.matches;
@@ -46,62 +40,129 @@ function initializeSignal() {
     if (context && canAnimate()) frame = requestAnimationFrame(tick);
   }
 
-  // A small precomputed torus mesh; no WebGL or rendering library is needed.
-  const vertices = [];
-  const rows = 70;
-  const columns = 24;
-  for (let row = 0; row < rows; row++) {
-    const a = row / rows * TAU;
-    for (let column = 0; column < columns; column++) {
-      const b = column / columns * TAU;
-      const tube = .325 + Math.sin(a * 3) * .016;
-      vertices.push({ x: (1 + tube * Math.cos(b)) * Math.cos(a), y: (1 + tube * Math.cos(b)) * Math.sin(a), z: tube * Math.sin(b), row, column });
-    }
+  // Parametric surface with a fixed screen-space light gradient.
+  const rows = 88;
+  const columns = 32;
+  const tube = .31;
+  const mesh = Array.from({ length: rows * columns }, (_, i) => {
+    const angle = (i % columns) * TAU / columns;
+    return { cos: Math.cos(angle), sin: Math.sin(angle), x: 0, y: 0, facing: 0 };
+  });
+
+  function glow(x, y, size, color, strength) {
+    const light = context.createRadialGradient(x, y, 0, x, y, size);
+    light.addColorStop(0, color);
+    light.addColorStop(.28, color + '60');
+    light.addColorStop(1, color + '00');
+    context.fillStyle = light;
+    context.globalAlpha = strength;
+    context.fillRect(x - size, y - size, size * 2, size * 2);
   }
 
   function draw() {
-    if (!context || width < 2 || height < 2 || !palette.ink) return;
+    if (!context || width < 2 || height < 2) return;
     context.clearRect(0, 0, width, height);
-    const centerX = width * .52;
-    const centerY = height * .465;
-    const radius = Math.min(width * .31, height * .365);
-    const yaw = .32 + time * .09 + camera.x * .16;
-    const pitch = -.76 + camera.y * .13;
-    const roll = -.37;
-    const cosYaw = Math.cos(yaw), sinYaw = Math.sin(yaw);
-    const cosPitch = Math.cos(pitch), sinPitch = Math.sin(pitch);
-    const cosRoll = Math.cos(roll), sinRoll = Math.sin(roll);
-    const projected = vertices.map(vertex => {
-      const x = vertex.x * cosYaw - vertex.z * sinYaw;
-      const z = vertex.x * sinYaw + vertex.z * cosYaw;
-      const y = vertex.y * cosPitch - z * sinPitch;
-      const depth = vertex.y * sinPitch + z * cosPitch;
-      const perspective = 1 + depth * .07;
-      return { x: centerX + (x * cosRoll - y * sinRoll) * radius * perspective, y: centerY + (x * sinRoll + y * cosRoll) * radius * perspective, depth, row: vertex.row, column: vertex.column };
-    });
-    projected.sort((a, b) => a.depth - b.depth);
-    const pulse = time * 2;
-    for (const point of projected) {
-      const prominence = Math.max(0, Math.min(1, (point.depth + 1.4) / 2.8));
-      const active = (point.row - pulse + rows * 1000) % rows < 3;
-      const accent = point.column % 6 === 0 || active;
-      context.fillStyle = accent ? palette.accent : palette.ink;
-      context.globalAlpha = .17 + prominence * .7;
-      const dotRadius = (accent ? 1.22 : .7) * (.75 + prominence * .5);
+    const cx = width * .52;
+    const cy = height * .48;
+    const radius = Math.min(width * .36, height * .368);
+    const pitch = 1.04 + .085 * Math.sin(time * .39) + camera.y * .09;
+    const roll = .68 + .065 * Math.sin(time * .31) + camera.x * .09;
+    const cp = Math.cos(pitch), sp = Math.sin(pitch);
+    const cr = Math.cos(roll), sr = Math.sin(roll);
+    const spin = time * .115;
+    const lime = '#c6ff32', aqua = '#16ffed';
+    const gradient = context.createLinearGradient(cx - radius, cy, cx + radius, cy);
+    gradient.addColorStop(0, lime);
+    gradient.addColorStop(.44, '#9dfa59');
+    gradient.addColorStop(.84, '#24fdd2');
+    gradient.addColorStop(1, aqua);
+    context.globalCompositeOperation = 'lighter';
+    context.save();
+    context.translate(cx, cy + radius * .99);
+    context.rotate(.16);
+    context.scale(1, .19);
+    glow(-radius * .13, 0, radius * .86, lime, .28);
+    glow(radius * .32, 0, radius * .67, aqua, .2);
+    context.restore();
+
+    function project(point, ca, sa) {
+      const ring = 1 + tube * point.cos;
+      const x = ring * ca;
+      const y = ring * sa * cp - tube * point.sin * sp;
+      point.x = cx + radius * (x * cr - y * sr);
+      point.y = cy + radius * (x * sr + y * cr);
+      point.facing = point.cos * sa * sp + point.sin * cp;
+    }
+
+    for (let row = 0; row < rows; row++) {
+      const angle = row * TAU / rows + spin;
+      const ca = Math.cos(angle), sa = Math.sin(angle);
+      for (let col = 0; col < columns; col++) {
+        project(mesh[row * columns + col], ca, sa);
+      }
+    }
+
+    context.strokeStyle = gradient;
+    context.fillStyle = gradient;
+    context.lineWidth = .58;
+    const scale = Math.min(1.3, radius / 105);
+    // Batch the grid and particles by orientation to keep the back face translucent.
+    for (let layer = 0; layer < 3; layer++) {
+      const min = [-2, 0, .56][layer];
+      const max = [0, .56, 2][layer];
       context.beginPath();
-      context.arc(point.x, point.y, dotRadius, 0, TAU);
+      for (let i = 0; i < mesh.length; i++) {
+        const p = mesh[i];
+        if (p.facing < min || p.facing >= max) continue;
+        const next = mesh[(i + columns) % mesh.length];
+        context.moveTo(next.x, next.y);
+        context.lineTo(p.x, p.y);
+        if (Math.floor(i / columns) % 2 === 0) {
+          const across = mesh[i % columns === columns - 1 ? i - columns + 1 : i + 1];
+          context.lineTo(across.x, across.y);
+        }
+      }
+      context.globalAlpha = [.04, .18, .28][layer];
+      context.stroke();
+      context.beginPath();
+      for (const p of mesh) {
+        if (p.facing < min || p.facing >= max) continue;
+        const size = scale * (.55 + .4 * Math.max(0, p.facing));
+        context.moveTo(p.x + size, p.y);
+        context.arc(p.x, p.y, size, 0, TAU);
+      }
+      context.globalAlpha = [.15, .66, .96][layer];
       context.fill();
     }
-    // Registration marks give the sculpture the character of an engineering drawing.
-    context.strokeStyle = palette.muted;
-    context.lineWidth = .65;
-    context.globalAlpha = .32;
-    const left = centerX - radius * 1.56, right = centerX + radius * 1.56;
-    context.beginPath();
-    context.moveTo(left, centerY); context.lineTo(left + 25, centerY);
-    context.moveTo(right - 25, centerY); context.lineTo(right, centerY);
-    context.moveTo(centerX, centerY - radius * 1.38); context.lineTo(centerX, centerY - radius * 1.22);
-    context.stroke();
+
+    // Light runs along the same surface as the wireframe.
+    for (let i = 0; i < 5; i++) {
+      const angle = i * TAU / 5 + time * .43 + .19;
+      const b = (i % 2 ? .18 : 1.62) + .36 * Math.sin(time * .6 + i);
+      const p = { cos: Math.cos(b), sin: Math.sin(b) };
+      project(p, Math.cos(angle), Math.sin(angle));
+      const strength = Math.min(1, Math.max(.08, .58 + p.facing));
+      const color = p.x < cx ? lime : aqua;
+      glow(p.x, p.y, radius * .48, color, strength * .38);
+      glow(p.x, p.y, radius * .13, color, strength);
+      context.fillStyle = '#ffffff';
+      context.globalAlpha = strength;
+      context.beginPath();
+      context.arc(p.x, p.y, 2.25 * scale, 0, TAU);
+      context.fill();
+      context.beginPath();
+      context.moveTo(p.x, p.y);
+      for (let j = 1; j <= 12; j++) {
+        const a = angle - j * .019;
+        project(p, Math.cos(a), Math.sin(a));
+        context.lineTo(p.x, p.y);
+      }
+      context.lineWidth = 1.2;
+      context.strokeStyle = color;
+      context.globalAlpha = strength * .7;
+      context.stroke();
+    }
+    context.globalCompositeOperation = 'source-over';
     context.globalAlpha = 1;
     if (root.dataset.renderer !== 'canvas') root.dataset.renderer = 'canvas';
   }
@@ -156,7 +217,6 @@ function initializeSignal() {
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(entries => { visible = entries[0].isIntersecting; applyMotion(); }, { threshold: 0 }).observe(hero);
   }
-  readPalette();
   resize();
   applyMotion();
   document.querySelector('.preferences').hidden = false;

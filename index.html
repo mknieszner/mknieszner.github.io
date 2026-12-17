@@ -5,21 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#101610">
-  <meta name="description" content="Selected proofs of concept by Mateusz Knieszner. Explore Agent Scanner, Echo, Herald, Prisma Studio, Paramount and 3D / JS.">
+  <meta name="description" content="Selected projects by Mateusz Knieszner. Explore One Assistant, Agent Scanner, Echo, Herald, Prisma Studio, Paramount and 3D / JS.">
   <meta name="author" content="Mateusz Knieszner">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://mknieszner.github.io/">
   <link rel="canonical" href="https://mknieszner.github.io/">
   <meta property="og:title" content="Mateusz Knieszner — Ideas. Made real.">
-  <meta property="og:description" content="Ideas. Made real. Explore Agent Scanner, Echo, Herald, Prisma Studio, Paramount and 3D / JS — selected proofs of concept by Mateusz Knieszner.">
+  <meta property="og:description" content="Ideas. Made real. Explore One Assistant, Agent Scanner, Echo, Herald, Prisma Studio, Paramount and 3D / JS — selected projects by Mateusz Knieszner.">
   <meta name="twitter:card" content="summary">
   <title>Mateusz Knieszner — Ideas. Made real.</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%2319251d'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='Arial,sans-serif' font-size='23' letter-spacing='-2' fill='%23c2f769'%3Emk.%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=7">
-  <script src="./script.js?v=2"></script>
+  <link rel="stylesheet" href="./styles.css?v=15">
+  <script src="./script.js?v=3"></script>
 </head>
 <body>
   <a class="skip-link" href="#projects">Skip to projects</a>
@@ -34,25 +34,143 @@
 
     <main>
       <section class="hero" aria-labelledby="intro-title">
-        <div class="hero-copy">
-          <p class="eyebrow caption"><span class="signal-dot" aria-hidden="true"></span>Independent experiments</p>
-          <h1 id="intro-title"><span>Ideas.</span><span class="accent">Made real.</span></h1>
-        </div>
-        <div class="hero-art" aria-hidden="true">
-          <div class="sculpture-fallback"></div>
-          <canvas id="signal-canvas"></canvas>
+        <div class="hero-stage">
+          <div class="hero-copy">
+            <p class="eyebrow caption"><span class="signal-dot" aria-hidden="true"></span>Independent projects</p>
+            <h1 id="intro-title"><span>Ideas.</span><span class="accent">Made real.</span></h1>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="sculpture-fallback"></div>
+            <canvas id="signal-canvas"></canvas>
+          </div>
         </div>
         <p class="hero-signature caption">Architecture × Agentic AI</p>
       </section>
 
-      <section class="projects" id="projects" aria-label="Selected proofs of concept">
-        <!-- Each card has separate demo and README links. The demo link covers the card. -->
+      <section class="projects" id="projects" aria-label="Selected projects">
+        <article class="project one" aria-labelledby="one-title">
+          <a class="project-link" href="https://knieszner.pl/one-assistant/" target="_blank" rel="noopener noreferrer" aria-labelledby="one-title" aria-describedby="one-description one-new-tab"></a>
+          <div class="project-meta"><span class="caption">01 / Agentic AI</span></div>
+          <svg class="project-art one-art" aria-hidden="true" viewBox="0 0 700 320" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <defs>
+              <linearGradient id="one-glass" x2=".28" y2="1">
+                <stop stop-color="#215275"/><stop offset=".22" stop-color="#0b263e"/><stop offset="1" stop-color="#081629"/>
+              </linearGradient>
+              <linearGradient id="one-reflection" x2="1" y2=".38">
+                <stop stop-color="#b2ecff" stop-opacity=".16"/>
+                <stop offset=".29" stop-color="#b2ecff" stop-opacity=".035"/>
+                <stop offset=".295" stop-color="#b2ecff" stop-opacity="0"/>
+                <stop offset=".79" stop-color="#64cbff" stop-opacity=".025"/>
+                <stop offset="1" stop-color="#64cbff" stop-opacity=".13"/>
+              </linearGradient>
+              <linearGradient id="one-teal" x2=".8" y2="1">
+                <stop stop-color="#0fbfb7"/><stop offset=".35" stop-color="#064452"/><stop offset="1" stop-color="#07182a"/>
+              </linearGradient>
+              <linearGradient id="one-line" x2=".6" y2="1">
+                <stop stop-color="#b5ecff"/><stop offset="1" stop-color="#268dce"/>
+              </linearGradient>
+              <radialGradient id="one-light">
+                <stop stop-color="#0ce5ed" stop-opacity=".6"/><stop offset="1" stop-color="#0bd0ff" stop-opacity="0"/>
+              </radialGradient>
+              <g id="one-window">
+                <ellipse cx="145" cy="170" rx="150" ry="17" fill="url(#one-light)" opacity=".85"/>
+                <rect width="264" height="168" rx="10" stroke="url(#one-line)" stroke-width="1.5" fill="url(#one-glass)"/>
+                <rect width="264" height="168" rx="10" fill="url(#one-reflection)"/>
+                <path class="one-rim" d="M0 64V10Q0 0 10 0H142" stroke="#dcfaff" stroke-width="1.25"/>
+                <path d="M1 25H198" stroke="#62bde4" opacity=".42"/>
+                <g fill="#81dbff"><circle cx="16" cy="13" r="3"/><circle cx="28" cy="13" r="3"/><circle cx="40" cy="13" r="3"/></g>
+              </g>
+              <g id="one-panel">
+                <rect x="198" width="66" height="168" rx="10" fill="url(#one-teal)" stroke="#29f1da" stroke-width="1.6"/>
+                <path class="one-rim" d="M198 32V10Q198 0 208 0H254Q264 0 264 10V24M264 139V158Q264 168 254 168H224" stroke="#92fff5" stroke-width="1.3"/>
+                <g transform="translate(217 12) scale(.12)">
+                  <path fill="#12d8c6" d="M0 246 40 10H96L56 246Z"/>
+                  <path fill="#2284ff" d="M176 10H232L192 246H136Z"/>
+                  <path fill="#10e6ca" d="M40 10H96L192 246H136Z"/>
+                </g>
+                <path d="M212 55h30q5 0 5 5v10q0 5-5 5h-23l-8 7v-7q-4 0-4-5V60q0-5 5-5Z" stroke="#23f8d7" fill="#087575"/>
+                <path d="M224 88h26q5 0 5 5v10q0 4-4 5v6l-7-6h-20q-5 0-5-5V93q0-5 5-5Z" stroke="#43cfff" fill="#084066"/>
+                <rect x="207" y="136" width="48" height="21" rx="5" stroke="#34dcca" fill="#0c3745"/>
+                <path d="m239 145 10-4-4 10-1-5Z" stroke="#b6ffff"/>
+              </g>
+              <g id="one-contact" stroke="#89cdec">
+                <circle cx="23" cy="4" r="4"/><path d="M15 15q8-11 16 0ZM47 7h52m13 0h35m12 0h19"/>
+              </g>
+              <g id="one-task" stroke="#57b9e8">
+                <rect width="51" height="28" rx="4" fill="#10355a"/><path d="M8 10h34M8 18h19"/>
+              </g>
+            </defs>
+            <!-- Each application has its own update, synchronized with its assistant. -->
+            <g transform="translate(419 12) skewY(4)">
+              <g class="one-app one-analytics">
+                <use href="#one-window"/>
+                <g class="one-bars" fill="url(#one-teal)" stroke="#2edacb">
+                  <rect x="81" y="66" width="13" height="23"/><rect x="103" y="56" width="13" height="33"/>
+                  <rect x="125" y="61" width="13" height="28"/><rect x="147" y="42" width="13" height="47"/>
+                  <rect x="169" y="33" width="13" height="56"/>
+                </g>
+                <circle cx="102" cy="127" r="19" stroke="#154969" stroke-width="8"/>
+                <circle class="one-ring" cx="102" cy="127" r="19" stroke="#25dccb" stroke-width="8" stroke-dasharray="53 120"/>
+                <path d="M140 112h39m-39 14h30m-30 14h39" stroke="#73bce0"/>
+                <use class="one-agent" href="#one-panel"/>
+              </g>
+            </g>
+            <g transform="translate(219 65) skewY(4)">
+              <g class="one-app one-board">
+                <use href="#one-window"/>
+                <path d="M67 42h46m17 0h47M120 39v112" stroke="#7ab3d2"/>
+                <use href="#one-task" x="61" y="54"/><use href="#one-task" x="130" y="54"/>
+                <use href="#one-task" x="61" y="123"/>
+                <g class="one-move">
+                  <rect x="61" y="89" width="51" height="27" rx="4" fill="#065361" stroke="#29e3d1"/>
+                  <path d="M69 99h32m-32 8h19" stroke="#86fff0"/>
+                </g>
+                <use class="one-agent" href="#one-panel"/>
+              </g>
+            </g>
+            <g transform="translate(17 117) skewY(4)">
+              <g class="one-app one-crm">
+                <use href="#one-window"/>
+                <path d="M12 65h172M12 96h172M12 127h172" stroke="#19415e"/>
+                <use href="#one-contact" y="42"/><use href="#one-contact" y="73"/>
+                <use href="#one-contact" y="104"/><use href="#one-contact" y="135"/>
+                <g class="one-saved">
+                  <rect x="9" y="67" width="177" height="27" rx="5" fill="#0dddc6" fill-opacity=".12" stroke="#17dac5"/>
+                  <rect x="148" y="71" width="35" height="19" rx="5" fill="#075653"/>
+                  <path d="m158 80 5 5 9-10" stroke="#6fffea" stroke-width="2"/>
+                </g>
+                <use class="one-agent" href="#one-panel"/>
+              </g>
+            </g>
+          </svg>
+          <div class="project-copy">
+            <div><h2 id="one-title">One Assistant</h2><p id="one-description">All your systems. One assistant.</p></div>
+            <span class="project-arrow" aria-hidden="true">↗</span>
+          </div>
+          <span class="sr-only" id="one-new-tab">Opens in a new tab.</span>
+        </article>
         <article class="project scanner" aria-labelledby="scanner-title">
           <a class="project-link" href="https://mknieszner.github.io/agent-scanner/#/" target="_blank" rel="noopener noreferrer" aria-labelledby="scanner-title" aria-describedby="scanner-description scanner-new-tab"></a>
-          <div class="project-meta"><span class="caption">01 / Observability</span><span class="caption">POC</span></div>
-          <div class="project-art scanner-art" aria-hidden="true">
-            <div class="radar"><span class="radar-axis x"></span><span class="radar-axis y"></span><span class="radar-point"></span><span class="radar-point"></span><span class="radar-point"></span><span class="radar-point"></span></div>
-          </div>
+          <div class="project-meta"><span class="caption">02 / Observability</span></div>
+          <svg class="project-art project-illustration" aria-hidden="true" viewBox="0 0 590 260" fill="none">
+            <defs>
+              <radialGradient id="scope"><stop stop-color="#20492a" stop-opacity=".1"/><stop offset=".88" stop-color="#07180b" stop-opacity=".2"/><stop offset="1" stop-color="#62ff27" stop-opacity=".13"/></radialGradient>
+              <linearGradient id="sweep" x2="0" y2="1"><stop stop-color="#74f72d" stop-opacity="0"/><stop offset=".7" stop-color="#6bf82d" stop-opacity=".21"/><stop offset="1" stop-color="#b4ff54"/></linearGradient>
+              <g id="target" stroke="#abff4e" stroke-width="1.5"><path d="M-14 -6v-8h8M6 -14h8v8M14 6v8h-8M-6 14h-8v-8"/><circle r="2" fill="#dcff9f"/></g>
+            </defs>
+            <g transform="translate(378 102)" stroke="#82ef43">
+              <circle r="143" fill="url(#scope)" stroke-opacity=".55"/>
+              <circle r="139" stroke-dasharray="1 5.065" stroke-width="6" opacity=".45"/>
+              <circle r="135" stroke-dasharray="1 34.34" stroke-width="14" opacity=".55"/>
+              <path d="M-154 0H154M0 -154V154" opacity=".58"/>
+              <g opacity=".32"><circle r="36"/><circle r="70"/><circle r="103"/></g>
+              <g class="sweep"><path d="M0 0L91 -110A143 143 0 0 1 143 0Z" fill="url(#sweep)" stroke="none"/><path d="M0 0H143" class="lit"/></g>
+              <circle r="3" fill="#deff86" class="lit"/>
+              <use href="#target" x="-69" y="-53" class="lock lit"/>
+              <use href="#target" x="92" y="27" class="lock lit" style="--delay:-3s"/>
+              <use href="#target" x="-46" y="64" class="lock lit" style="--delay:-1.6s"/>
+            </g>
+          </svg>
           <div class="project-copy">
             <div><h2 id="scanner-title">Agent Scanner</h2><p id="scanner-description">Inside the agent’s workflow.</p></div>
             <div class="project-actions">
@@ -68,50 +186,25 @@
 
         <article class="project echo" aria-labelledby="echo-title">
           <a class="project-link" href="https://mknieszner.github.io/echo/" title="Watch the demo in Polish" target="_blank" rel="noopener noreferrer" aria-labelledby="echo-title" aria-describedby="echo-description echo-new-tab"></a>
-          <div class="project-meta"><span class="caption">02 / AI feedback</span><span class="caption">POC</span></div>
-          <div class="project-art echo-art" aria-hidden="true">
-            <svg viewBox="0 0 680 210" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="echo-wave">
-                  <stop stop-color="#689cff" stop-opacity="0"/><stop offset=".35" stop-color="#85ddff"/><stop offset=".72" stop-color="#8998ff"/><stop offset="1" stop-color="#84bfff" stop-opacity="0"/>
-                </linearGradient>
-                <radialGradient id="echo-glow">
-                  <stop stop-color="#4384ff" stop-opacity=".42"/><stop offset="1" stop-color="#4384ff" stop-opacity="0"/>
-                </radialGradient>
-              </defs>
-              <g stroke="url(#echo-wave)" stroke-opacity=".46" stroke-width=".85">
-                <path d="M0 105 C95 110 135 -30 230 105 S340 190 420 105 S560 -5 680 105"/>
-                <path d="M0 105 C95 112 135 -22 230 105 S340 184 420 105 S560 4 680 105"/>
-                <path d="M0 105 C95 114 135 -14 230 105 S340 178 420 105 S560 13 680 105"/>
-                <path d="M0 105 C95 116 135 -6 230 105 S340 172 420 105 S560 22 680 105"/>
-                <path d="M0 105 C95 118 135 2 230 105 S340 166 420 105 S560 31 680 105"/>
-                <path d="M0 105 C95 120 135 10 230 105 S340 160 420 105 S560 40 680 105"/>
-                <path d="M0 105 C95 122 135 18 230 105 S340 154 420 105 S560 49 680 105"/>
-                <path d="M0 105 C95 124 135 26 230 105 S340 148 420 105 S560 58 680 105"/>
-                <path d="M0 105 C95 126 135 34 230 105 S340 142 420 105 S560 67 680 105"/>
-                <path d="M0 105 C95 128 135 42 230 105 S340 136 420 105 S560 76 680 105"/>
-                <path d="M0 105 C95 130 135 50 230 105 S340 130 420 105 S560 85 680 105"/>
-                <path d="M0 105 C95 132 135 58 230 105 S340 124 420 105 S560 94 680 105"/>
-                <path d="M0 105 C95 134 135 66 230 105 S340 118 420 105 S560 103 680 105"/>
-                <path d="M0 105 C95 136 135 74 230 105 S340 112 420 105 S560 112 680 105"/>
-                <path d="M0 105 C95 138 135 82 230 105 S340 106 420 105 S560 121 680 105"/>
-                <path d="M0 105 C95 140 135 90 230 105 S340 100 420 105 S560 130 680 105"/>
-                <path d="M0 105 C95 142 135 98 230 105 S340 94 420 105 S560 139 680 105"/>
-                <path d="M0 105 C95 144 135 106 230 105 S340 88 420 105 S560 148 680 105"/>
-                <path d="M0 105 C95 146 135 114 230 105 S340 82 420 105 S560 157 680 105"/>
-                <path d="M0 105 C95 148 135 122 230 105 S340 76 420 105 S560 166 680 105"/>
-                <path d="M0 105 C95 150 135 130 230 105 S340 70 420 105 S560 175 680 105"/>
-                <path d="M0 105 C95 152 135 138 230 105 S340 64 420 105 S560 184 680 105"/>
-                <path d="M0 105 C95 154 135 146 230 105 S340 58 420 105 S560 193 680 105"/>
-                <path d="M0 105 C95 156 135 154 230 105 S340 52 420 105 S560 202 680 105"/>
-                <path d="M0 105 C95 158 135 162 230 105 S340 46 420 105 S560 211 680 105"/>
-              </g>
-              <circle cx="420" cy="105" r="104" fill="url(#echo-glow)"/>
-              <circle class="echo-ring" cx="420" cy="105" r="55" stroke="#90cfff"/>
-              <circle cx="420" cy="105" r="44" stroke="#87c7ff" fill="#162d56"/>
-              <path d="M398 97v16m11-25v34m11-41v48m11-37v26m11-20v14" stroke="#c7edff" stroke-width="6" stroke-linecap="round"/>
-            </svg>
-          </div>
+          <div class="project-meta"><span class="caption">03 / AI feedback</span></div>
+          <svg class="project-art project-illustration" aria-hidden="true" viewBox="0 0 590 260" fill="none">
+            <defs>
+              <linearGradient id="sound" x2="1" y2=".2"><stop stop-color="#07beff" stop-opacity=".5"/><stop offset=".5" stop-color="#42dfff"/><stop offset="1" stop-color="#008dff" stop-opacity=".57"/></linearGradient>
+              <path id="signal" d="M150 122v2 M157 118v10 M164 122v2 M171 119v8 M178 121v4 M185 119v8 M192 120v6 M199 120v6 M206 119v8 M213 120v6 M220 113v20 M227 110v26 M234 103v40 M241 110v26 M248 113v20 M255 120v6 M262 119v8 M269 121v4 M276 119v8 M283 116v14 M290 107v32 M297 90v66 M304 85v76 M311 89v68 M318 108v30 M325 114v18 M332 121v4 M339 118v10 M346 121v4 M353 119v8 M360 120v6 M367 120v6 M374 119v8 M381 121v4 M388 118v10 M395 122v2 M402 118v10 M409 122v2 M416 118v10 M423 122v2 M430 119v8 M437 121v4 M444 120v6 M451 120v6 M458 121v4 M465 118v10 M472 118v10 M479 110v26 M486 111v24 M493 109v28 M500 118v10 M507 117v12 M514 121v4 M521 119v8 M528 120v6 M535 120v6 M542 119v8 M549 121v4 M556 118v10 M563 122v2"/>
+            </defs>
+            <g transform="translate(368 123)" stroke="url(#sound)">
+              <circle class="ripple" r="35" opacity="1" style="--delay:-3.5999999999999996s"/>
+              <circle class="ripple" r="55" opacity="1" style="--delay:-3s"/>
+              <circle class="ripple" r="78" opacity="0.95" style="--delay:-2.4s"/>
+              <circle class="ripple" r="101" opacity="0.7" style="--delay:-1.7999999999999998s"/>
+              <circle class="ripple" r="124" opacity="0.45" style="--delay:-1.2s"/>
+              <circle class="ripple" r="151" opacity="0.27" style="--delay:-0.6s"/>
+            </g>
+            <g class="lit" stroke="#65deff" stroke-width="1.8" stroke-linecap="round">
+              <use href="#signal" class="voice"/>
+              <use href="#signal" class="voice" opacity=".5" style="--delay:-1s"/>
+            </g>
+          </svg>
           <div class="project-copy">
             <div><h2 id="echo-title">Echo</h2><p id="echo-description">The story behind a rating.</p></div>
 
@@ -128,10 +221,21 @@
 
         <article class="project herald" aria-labelledby="herald-title">
           <a class="project-link" href="https://mknieszner.github.io/herald/" target="_blank" rel="noopener noreferrer" aria-labelledby="herald-title" aria-describedby="herald-description herald-new-tab"></a>
-          <div class="project-meta"><span class="caption">03 / Guided work</span><span class="caption">POC</span></div>
-          <div class="project-art herald-art" aria-hidden="true">
-            <div class="sheet"></div><div class="sheet"></div><div class="sheet"><span class="sheet-lines"></span><span class="sheet-mark"></span></div>
-          </div>
+          <div class="project-meta"><span class="caption">04 / Guided work</span></div>
+          <svg class="project-art project-illustration" aria-hidden="true" viewBox="0 0 590 260" fill="none">
+            <defs>
+              <linearGradient id="paper" x1="0" y1="0" x2=".6" y2="1"><stop stop-color="#668ac7" stop-opacity=".23"/><stop offset=".65" stop-color="#102440" stop-opacity=".68"/><stop offset="1" stop-color="#6599df" stop-opacity=".34"/></linearGradient>
+              <linearGradient id="rim" x2=".3" y2="1"><stop stop-color="#4576ba"/><stop offset=".77" stop-color="#64efff"/><stop offset="1" stop-color="#b5dbff"/></linearGradient>
+            </defs>
+            <g fill="url(#paper)" stroke="url(#rim)" stroke-linejoin="round">
+              <path d="M280 195L401 103L508 128L392 233Z" opacity=".65"/>
+              <path class="page-mid" d="M257 178L384 76L504 94L405 205Z"/>
+              <g class="page-top">
+                <path d="M237 148L350 30L490 42L408 170Z"/>
+                <path d="M355 52l72 6M345 61l99 9M336 71l60 5M320 89l90 9M310 99l106 11M300 110l87 9M290 121l71 8" stroke="#a9d8ff" stroke-width="1.45"/>
+              </g>
+            </g>
+          </svg>
           <div class="project-copy">
             <div><h2 id="herald-title">Herald</h2><p id="herald-description">Expertise, built into the process.</p></div>
             <div class="project-actions">
@@ -147,51 +251,30 @@
 
         <article class="project prisma" aria-labelledby="prisma-title">
           <a class="project-link" href="https://mknieszner.github.io/prisma/" title="View two presentations in Polish" target="_blank" rel="noopener noreferrer" aria-labelledby="prisma-title" aria-describedby="prisma-description prisma-new-tab"></a>
-          <div class="project-meta"><span class="caption">04 / AI presentations</span><span class="caption">POC</span></div>
-          <div class="project-art prisma-art" aria-hidden="true">
-            <svg viewBox="0 0 840 260" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="prisma-in" gradientUnits="userSpaceOnUse" x1="0" x2="375">
-                  <stop stop-color="#98fff3" stop-opacity="0"/><stop offset=".5" stop-color="#98fff3" stop-opacity=".52"/><stop offset="1" stop-color="#dcfff7"/>
-                </linearGradient>
-                <linearGradient id="prisma-face" x1="0" y1="0" x2=".82" y2="1">
-                  <stop stop-color="#adfff4" stop-opacity=".28"/><stop offset=".65" stop-color="#6ce7ef" stop-opacity=".02"/><stop offset="1" stop-color="#74f6ff" stop-opacity=".13"/>
-                </linearGradient>
-                <linearGradient id="prisma-edge" x1=".2" y1="0" x2=".85" y2=".9">
-                  <stop stop-color="#b2fff3" stop-opacity=".06"/><stop offset=".5" stop-color="#aefffa" stop-opacity=".21"/><stop offset="1" stop-color="#8098fa" stop-opacity=".06"/>
-                </linearGradient>
-                <linearGradient id="prisma-out">
-                  <stop stop-color="white"/><stop offset=".56" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/>
-                </linearGradient>
-                <mask id="prisma-fade"><rect x="490" width="350" height="260" fill="url(#prisma-out)"/></mask>
-              </defs>
-              <path d="M0 124H375" stroke="url(#prisma-in)"/>
-              <g stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
-                <path class="prisma-voice" d="M66 122v4m15-7v10m15-18v26m15-19v12m15-10v8m15-16v24m15-36v48m15-58v68m15-54v40m15-28v16m15-13v10m15-18v26m15-33v40m15-49v58m15-44v30m15-21v12m15-10v8m15-6v4"/>
-                <path class="prisma-voice" d="M73 122v4m15-8v12m15-29v46m15-33v20m15-11v2m15-18v34m15-42v50m15-44v38m15-31v24m15-15v6m15-11v16m15-24v32m15-53v74m15-61v48m15-33v18m15-18v18m15-12v6m15-4v2"/>
-              </g>
-              <g stroke="#99fff3" stroke-linejoin="round">
-                <path d="M486 18 372 207H599ZM372 207l-57 18" stroke-opacity=".22"/>
-                <path d="M315 225H550L599 207H372Z" fill="#87fff0" fill-opacity=".06" stroke-opacity=".3"/>
-                <path d="M433 27 486 18 599 207 550 225Z" fill="url(#prisma-edge)" stroke-opacity=".52"/>
-                <path d="M315 225 433 27 550 225Z" fill="url(#prisma-face)" stroke-opacity=".82"/>
-              </g>
-              <path d="M375 124 495 132" stroke="#dcfff7" stroke-opacity=".88"/>
-              <path d="M375 124 488 118 501 143Z" fill="#c7fff8" fill-opacity=".09"/>
-              <g class="prisma-rays" mask="url(#prisma-fade)">
-                <path d="M495 132 839 12V247Z" fill="#6fe9f9" fill-opacity=".035"/>
-                <path d="M495 132 839 12" stroke="#d2ffab"/>
-                <path d="M495 132 839 68" stroke="#73ffe0"/>
-                <path d="M495 132 839 125" stroke="#6fe9ff"/>
-                <path d="M495 132 839 185" stroke="#70aaff"/>
-                <path d="M495 132 839 247" stroke="#c3a0ff"/>
-                <path class="prisma-pulse" d="M495 132 839 12M495 132 839 68M495 132 839 125M495 132 839 185M495 132 839 247" stroke="#e0fffa" stroke-width="2.3" stroke-linecap="round"/>
-              </g>
-              <g fill="#e2fffa">
-                <circle cx="375" cy="124" r="2.4"/><circle cx="495" cy="132" r="3"/>
-              </g>
-            </svg>
-          </div>
+          <div class="project-meta"><span class="caption">05 / AI presentations</span></div>
+          <svg class="project-art project-illustration" aria-hidden="true" viewBox="0 0 590 260" fill="none">
+            <defs>
+              <linearGradient id="glass" x2=".9" y2=".3"><stop stop-color="#68efff" stop-opacity=".52"/><stop offset=".42" stop-color="#20657a" stop-opacity=".09"/><stop offset="1" stop-color="#4dd8fa" stop-opacity=".28"/></linearGradient>
+              <linearGradient id="beam"><stop stop-color="#00ffca" stop-opacity="0"/><stop offset=".8" stop-color="#54efff"/><stop offset="1" stop-color="white"/></linearGradient>
+            </defs>
+            <g stroke="#00ffcb" class="lit">
+              <path class="ray" style="--delay:-0s" d="M392 107L600 55"/>
+              <path class="ray" style="--delay:-0.3s" d="M393.5 109L600 73"/>
+              <path class="ray" style="--delay:-0.6s" d="M395 111L600 91"/>
+              <path class="ray" style="--delay:-0.8999999999999999s" d="M396.5 113L600 109"/>
+              <path class="ray" style="--delay:-1.2s" d="M398 115L600 127"/>
+              <path class="ray" style="--delay:-1.5s" d="M399.5 117L600 145"/>
+              <path class="ray" style="--delay:-1.7999999999999998s" d="M401 119L600 163"/>
+              <path class="ray" style="--delay:-2.1s" d="M402.5 121L600 181"/>
+            </g>
+            <path d="M264 178L349 34L437 186Z" stroke="#99f7ff" fill="url(#glass)"/>
+            <path d="M349 34L304 162L264 178ZM264 178L304 162L427 168L437 186Z" fill="url(#glass)" stroke="#91efff" stroke-opacity=".3"/>
+            <path d="M304 162L307 180M349 34L304 162" stroke="#c5ffff" opacity=".47"/>
+            <path d="M155 136L326 103" stroke="url(#beam)" stroke-width="2" class="lit"/>
+            <path d="M155 136L326 103L399 116" stroke="#fff" stroke-dasharray="24 240" stroke-width="2.5" class="photon lit"/>
+            <path d="M326 103L392 107L402 125Z" fill="url(#glass)"/>
+            <circle cx="326" cy="103" r="3" fill="white" class="lit"/>
+          </svg>
           <div class="project-copy">
             <div><h2 id="prisma-title">Prisma Studio</h2><p id="prisma-description">Type an idea. Press play.</p></div>
             <div class="project-actions">
@@ -207,12 +290,37 @@
 
         <article class="project paramount" aria-labelledby="paramount-title">
           <a class="project-link" href="https://mknieszner.github.io/paramount/#/" target="_blank" rel="noopener noreferrer" aria-labelledby="paramount-title" aria-describedby="paramount-description paramount-new-tab"></a>
-          <div class="project-meta"><span class="caption">05 / Configuration</span><span class="caption">POC</span></div>
-          <div class="project-art tuning-art" aria-hidden="true">
-            <span class="tuning-track"><i></i></span>
-            <span class="tuning-track"><i></i></span>
-            <span class="tuning-track"><i></i></span>
-          </div>
+          <div class="project-meta"><span class="caption">06 / Configuration</span></div>
+          <svg class="project-art project-illustration" aria-hidden="true" viewBox="0 0 590 260" fill="none">
+            <defs>
+              <linearGradient id="plum" x2="1" y2=".65">
+                <stop stop-color="#e7d4ff" stop-opacity=".48"/>
+                <stop offset=".16" stop-color="#9971db" stop-opacity=".21"/>
+                <stop offset=".37" stop-color="#d9c4ff" stop-opacity=".11"/>
+                <stop offset=".375" stop-color="#c5afff" stop-opacity=".03"/>
+                <stop offset=".74" stop-color="#140d24" stop-opacity=".46"/>
+                <stop offset="1" stop-color="#c2aaff" stop-opacity=".35"/>
+              </linearGradient>
+              <radialGradient id="knob" cx=".28" cy=".2" r=".8"><stop stop-color="#f8eaff"/><stop offset="1" stop-color="#9256ed"/></radialGradient>
+            </defs>
+            <path d="M288 45L497 27Q505 26 504 33L476 208Q475 216 468 215L245 203Q238 203 240 195L279 53Q281 45 288 45Z" fill="url(#plum)" stroke="#b09ad7" stroke-width="1.5"/>
+            <path d="M264 116L280 53Q282 46 288 46L433 34M477 198L475 208Q474 215 468 214L398 211" stroke="#eee3ff" stroke-width="1.4"/>
+            <g transform="translate(296 81) rotate(-3)">
+              <path d="M0 0H175" stroke="#ad89ea" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M0 -1H175" stroke="#e0cfff"/>
+              <circle class="slider lit" cx="109" r="8" fill="url(#knob)" stroke="#f4dcff" stroke-width="1.5" style="--shift:-70px; --delay:-0s"/>
+            </g>
+            <g transform="translate(286 121) rotate(0)">
+              <path d="M0 0H175" stroke="#ad89ea" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M0 -1H175" stroke="#e0cfff"/>
+              <circle class="slider lit" cx="75" r="8" fill="url(#knob)" stroke="#f4dcff" stroke-width="1.5" style="--shift:58px; --delay:-1.1s"/>
+            </g>
+            <g transform="translate(277 162) rotate(1.5)">
+              <path d="M0 0H175" stroke="#ad89ea" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M0 -1H175" stroke="#e0cfff"/>
+              <circle class="slider lit" cx="130" r="8" fill="url(#knob)" stroke="#f4dcff" stroke-width="1.5" style="--shift:-49px; --delay:-2.2s"/>
+            </g>
+          </svg>
           <div class="project-copy">
             <div><h2 id="paramount-title">Paramount</h2><p id="paramount-description">Parameters. Rules. Possibilities.</p></div>
             <div class="project-actions">
@@ -228,17 +336,37 @@
 
         <article class="project three-js" aria-labelledby="three-js-title">
           <a class="project-link" href="https://mknieszner.github.io/3d-js/#/" target="_blank" rel="noopener noreferrer" aria-labelledby="three-js-title" aria-describedby="three-js-description three-js-new-tab"></a>
-          <div class="project-meta"><span class="caption">06 / Real-time 3D</span><span class="caption">POC</span></div>
-          <div class="project-art galaxy-art" aria-hidden="true">
-            <div class="galaxy-stars"></div>
-            <div class="galaxy-orbit"></div>
-            <div class="galaxy-crawl">
-              <div class="crawl-track">
-                <div class="crawl-block"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-                <div class="crawl-block"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-              </div>
-            </div>
-          </div>
+          <div class="project-meta"><span class="caption">07 / Real-time 3D</span></div>
+          <svg class="project-art project-illustration" aria-hidden="true" viewBox="0 0 590 260" fill="none">
+            <defs>
+              <radialGradient id="globe" cx=".67" cy=".55" r=".72"><stop stop-color="#171408"/><stop offset=".74" stop-color="#34280e"/><stop offset="1" stop-color="#ffbf42"/></radialGradient>
+              <linearGradient id="gold"><stop stop-color="#ffe286"/><stop offset="1" stop-color="#9f660f" stop-opacity=".45"/></linearGradient>
+              <radialGradient id="floor-fade" cx=".93" cy=".65" r=".23" gradientTransform="translate(0 -1.95) scale(1 4)">
+                <stop stop-color="white" stop-opacity="0"/>
+                <stop offset="1" stop-color="white"/>
+              </radialGradient>
+              <mask id="floor-mask" maskUnits="userSpaceOnUse" x="0" y="160" width="590" height="100">
+                <rect y="160" width="590" height="100" fill="url(#floor-fade)"/>
+              </mask>
+              <linearGradient id="floor" x2="0" y2="1"><stop stop-color="#ffc74f" stop-opacity=".68"/><stop offset="1" stop-color="#c08520" stop-opacity="0"/></linearGradient>
+              <radialGradient id="moon" cx=".8" cy=".5" r=".72"><stop stop-color="#724708"/><stop offset="1" stop-color="#ffcd53"/></radialGradient>
+            </defs>
+            <path stroke="#ffce64" stroke-linecap="round" opacity=".8" d="M193 8h.45 M264 56h.45 M335 126h.45 M406 78h.45 M477 52h.45 M548 48h.45 M224 66h.45 M295 106h.45 M366 28h.45 M437 112h.45 M508 78h.45 M579 66h.45 M255 76h.45 M326 108h.45 M397 22h.45 M468 98h.45 M539 56h.45 M215 36h.45 M286 38h.45 M357 62h.45 M428 108h.45 M499 36h.45 M570 126h.45 M246 98h.45 M317 92h.45 M388 108h.45 M459 146h.45 M530 66h.45 M206 8h.45 M277 112h.45 M348 98h.45 M419 106h.45 M490 136h.45 M561 48h.45 M237 122h.45 M308 78h.45 M379 56h.45 M450 56h.45 M521 78h.45 M197 122h.45 M268 48h.45 M339 136h.45 M410 106h.45 M481 98h.45 M552 112h.45 M228 8h.45 M299 66h.45 M370 146h.45 M441 108h.45 M512 92h.45 M583 98h.45 M259 126h.45 M330 36h.45 M401 108h.45 M472 62h.45 M543 38h.45 M219 36h.45 M290 56h.45 M361 98h.45 M432 22h.45 M503 108h.45 M574 76h.45 M250 66h.45 M321 78h.45 M392 112h.45 M463 28h.45 M534 106h.45 M210 66h.45 M281 48h.45 M352 52h.45 M423 78h.45 M494 126h.45 M565 56h.45 M241 8h.45 M312 122h.45 M383 118h.45 M454 136h.45 M525 36h.45 M201 98h.45 M272 42h.45"/>
+            <path class="lit" fill="#ffe397" d="M240 54l1 5 5 1-5 1-1 5-1-5-5-1 5-1Z M317 30l1 5 5 1-5 1-1 5-1-5-5-1 5-1Z M364 20l1 5 5 1-5 1-1 5-1-5-5-1 5-1Z M543 102l1 5 5 1-5 1-1 5-1-5-5-1 5-1Z"/>
+            <path mask="url(#floor-mask)" stroke="url(#floor)" d="M230 162L-265 258 M244 162L-206 258 M258 162L-147 258 M272 162L-88 258 M286 162L-29 258 M300 162L30 258 M314 162L89 258 M328 162L148 258 M342 162L207 258 M356 162L266 258 M370 162L325 258 M384 162L384 258 M398 162L443 258 M412 162L502 258 M426 162L561 258 M440 162L620 258 M454 162L679 258 M468 162L738 258 M482 162L797 258 M496 162L856 258 M510 162L915 258 M524 162L974 258 M538 162L1033 258 M120 162H620M110 166H620M100 173H620M90 184H620M80 200H620M70 224H620"/>
+            <g transform="translate(386 102)">
+              <ellipse rx="146" ry="25" transform="rotate(-12)" stroke="url(#gold)"/>
+              <circle r="46" fill="url(#globe)" stroke="url(#gold)"/>
+              <g stroke="url(#gold)" opacity=".75">
+                <ellipse rx="15" ry="46"/><ellipse rx="30" ry="46"/><ellipse rx="41" ry="46"/>
+                <path d="M0 -46V46M-46 0Q0 15 46 0M-43 -17Q0 -4 43 -17M-32 -33Q0 -24 32 -33M-42 19Q0 32 42 19M-32 33Q0 43 32 33"/>
+              </g>
+              <g transform="rotate(-12)" stroke="#ffdb72">
+                <path d="M-146 0A146 25 0 0 0 146 0"/>
+                <g fill="url(#moon)" class="lit"><circle class="satellite" cx="-96" cy="19" r="5"/><circle class="satellite" style="--delay:-8s" cx="96" cy="-19" r="5"/></g>
+              </g>
+            </g>
+          </svg>
           <div class="project-copy">
             <div><h2 id="three-js-title">3D / JS</h2><p id="three-js-description">Animated worlds. In your browser.</p></div>
             <div class="project-actions">
@@ -255,7 +383,7 @@
     </main>
 
     <footer class="site-footer">
-      <p class="footer-heading caption">Selected proofs of concept</p>
+      <p class="footer-heading caption">© 2026 Mateusz Knieszner</p>
       <div class="footer-tools">
         <div class="preferences" hidden>
           <button class="utility" id="motion-toggle" type="button" aria-pressed="false" aria-label="Pause animations"><span class="motion-symbol" aria-hidden="true"></span><span id="motion-label">Pause motion</span></button>
